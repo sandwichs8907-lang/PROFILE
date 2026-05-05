@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sania Munir Hussain — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --pink:#ED93B1;--pink-dark:#993556;--pink-light:#FBEAF0;
+      --purple:#AFA9EC;--purple-dark:#534AB7;--purple-light:#EEEDFE;
+      --teal:#5DCAA5;--teal-dark:#0F6E56;--teal-light:#E1F5EE;
+      --coral:#F0997B;--coral-dark:#993C1D;--coral-light:#FAECE7;
+    }
+    body{font-family:'DM Sans',sans-serif;background:#faf9f7;color:#1a1a1a;overflow-x:hidden}
+
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2.5rem;border-bottom:1px solid rgba(0,0,0,0.07);background:#faf9f7;position:sticky;top:0;z-index:100}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#1a1a1a;letter-spacing:-0.02em}
+    .nav-links{display:flex;gap:2rem}
+    .nav-links a{font-size:0.82rem;color:#666;text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;font-weight:500;transition:color 0.2s}
+    .nav-links a:hover{color:#1a1a1a}
+
+    .hero{padding:5rem 2.5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1000px;margin:0 auto}
+    .hero-tag{display:inline-block;background:var(--pink-light);color:var(--pink-dark);font-size:0.75rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;padding:0.35rem 0.9rem;border-radius:100px;margin-bottom:1.2rem}
+    .hero-name{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:900;line-height:1.1;letter-spacing:-0.03em;color:#1a1a1a;margin-bottom:0.5rem}
+    .hero-name span{color:var(--purple-dark)}
+    .hero-subtitle{font-size:1rem;color:#555;line-height:1.7;margin-bottom:1.8rem;font-weight:300}
+    .hero-btns{display:flex;gap:0.8rem;flex-wrap:wrap}
+    .btn-primary{background:#1a1a1a;color:#fff;border:none;padding:0.7rem 1.5rem;border-radius:100px;font-size:0.85rem;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;text-decoration:none;transition:transform 0.15s;display:inline-block}
+    .btn-primary:hover{transform:scale(1.03)}
+    .btn-outline{background:transparent;color:#1a1a1a;border:1.5px solid #1a1a1a;padding:0.7rem 1.5rem;border-radius:100px;font-size:0.85rem;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;text-decoration:none;transition:all 0.15s;display:inline-block}
+    .btn-outline:hover{background:#1a1a1a;color:#fff}
+
+    .hero-right{display:flex;flex-direction:column;gap:1rem}
+    .stat-card{background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem}
+    .stat-dot{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .stat-text p{font-size:0.78rem;color:#888;margin-bottom:0.1rem;text-transform:uppercase;letter-spacing:0.04em}
+    .stat-text strong{font-size:0.95rem;color:#1a1a1a;font-weight:500}
+
+    .section{padding:3.5rem 2.5rem;max-width:1000px;margin:0 auto}
+    .section-label{font-size:0.72rem;color:#888;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;font-weight:500}
+    .section-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;letter-spacing:-0.02em;color:#1a1a1a;margin-bottom:2rem}
+
+    .about-box{background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:20px;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+    .about-text{font-size:0.95rem;line-height:1.8;color:#444;font-weight:300}
+    .about-text strong{font-weight:500;color:#1a1a1a}
+    .about-highlights{display:flex;flex-direction:column;gap:0.8rem}
+    .highlight-pill{padding:0.6rem 1rem;border-radius:12px;font-size:0.85rem;font-weight:500}
+    .highlight-pill.p1{background:var(--pink-light);color:var(--pink-dark)}
+    .highlight-pill.p2{background:var(--purple-light);color:var(--purple-dark)}
+    .highlight-pill.p3{background:var(--teal-light);color:var(--teal-dark)}
+    .highlight-pill.p4{background:var(--coral-light);color:var(--coral-dark)}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+    .skill-card{background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:1.4rem;transition:transform 0.2s}
+    .skill-card:hover{transform:translateY(-3px)}
+    .skill-icon{width:38px;height:38px;border-radius:10px;margin-bottom:0.9rem;display:flex;align-items:center;justify-content:center}
+    .skill-card h3{font-size:0.9rem;font-weight:500;color:#1a1a1a;margin-bottom:0.3rem}
+    .skill-card p{font-size:0.78rem;color:#888;line-height:1.6;font-weight:300}
+
+    .game-section{background:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 100%);border-radius:24px;padding:2.5rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem}
+    .game-tag{display:inline-block;background:rgba(255,255,255,0.1);color:#fff;font-size:0.72rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;padding:0.3rem 0.8rem;border-radius:100px;margin-bottom:0.8rem}
+    .game-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:0.6rem}
+    .game-desc{font-size:0.88rem;color:rgba(255,255,255,0.6);line-height:1.7;font-weight:300;margin-bottom:1.2rem}
+    .btn-game{background:var(--pink);color:var(--pink-dark);border:none;padding:0.7rem 1.5rem;border-radius:100px;font-size:0.85rem;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block;transition:transform 0.15s}
+    .btn-game:hover{transform:scale(1.04)}
+    .game-visual{width:100px;height:100px;border-radius:20px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+    .contact-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .contact-card{background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:1.4rem;display:flex;align-items:center;gap:1rem}
+    .contact-icon{width:40px;height:40px;border-radius:12px;background:var(--pink-light);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .contact-info p{font-size:0.75rem;color:#888;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.15rem}
+    .contact-info a{font-size:0.9rem;color:#1a1a1a;text-decoration:none;font-weight:500}
+    .contact-info a:hover{color:var(--purple-dark)}
+
+    .footer{text-align:center;padding:2rem;font-size:0.78rem;color:#aaa;border-top:1px solid rgba(0,0,0,0.06);margin-top:2rem}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .hero-left{animation:fadeUp 0.6s ease both}
+    .hero-right{animation:fadeUp 0.6s 0.15s ease both}
+
+    @media(max-width:700px){
+      .hero{grid-template-columns:1fr;padding:3rem 1.5rem 2rem}
+      .hero-name{font-size:2.3rem}
+      .about-box{grid-template-columns:1fr}
+      .contact-row{grid-template-columns:1fr}
+      .game-section{grid-template-columns:1fr}
+      .game-visual{display:none}
+      .nav{padding:1rem 1.5rem}
+      .section{padding:2.5rem 1.5rem}
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Sania Munir Hussain</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#game">Game</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">CS Student & Developer</span>
+    <h1 class="hero-name">Sania<br><span>Munir</span><br>Hussain</h1>
+    <p class="hero-subtitle">Full stack developer who builds with Python,<br>creates games, and loves turning ideas into real digital experiences.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#game" class="btn-outline">See my game</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-dot" style="background:var(--pink-light)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="stat-text"><p>Name</p><strong>Sania Munir Hussain</strong></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-dot" style="background:var(--teal-light)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="stat-text"><p>Field</p><strong>Computer Science</strong></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-dot" style="background:var(--coral-light)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="stat-text"><p>Specialty</p><strong>Full Stack + Game Dev</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <p class="section-label">About me</p>
+  <h2 class="section-title">Who is Sania?</h2>
+  <div class="about-box">
+    <div class="about-text">
+      Hi! I'm <strong>Sania Munir Hussain</strong>, a Computer Science student with a deep passion for building things that work — and look great doing it.<br><br>
+      I specialize in <strong>full stack development</strong>, which means I can build both the front-end (what you see) and the back-end (how it works) of web applications. My go-to language is <strong>Python</strong> — clean, powerful, and endlessly versatile.<br><br>
+      Beyond web dev, I also love making <strong>games</strong> — interactive experiences that challenge players and spark joy. Every project I take on, I give it my whole creative energy.
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-pill p1">CS Student — currently studying</div>
+      <div class="highlight-pill p2">Python enthusiast</div>
+      <div class="highlight-pill p3">Full stack developer</div>
+      <div class="highlight-pill p4">Game developer</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <p class="section-label">What I do</p>
+  <h2 class="section-title">Skills & expertise</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon" style="background:var(--purple-light)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h3>Python</h3>
+      <p>From scripting to full apps — Python is my first love. Clean, readable, and incredibly powerful.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:var(--pink-light)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <h3>Frontend development</h3>
+      <p>Building beautiful, responsive user interfaces that users love to interact with.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:var(--teal-light)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      </div>
+      <h3>Backend development</h3>
+      <p>Designing robust server-side logic, databases, and APIs that power applications.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:var(--coral-light)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <h3>Game development</h3>
+      <p>Creating interactive games that are fun, engaging, and technically impressive.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#FAEEDA">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h3>Full stack thinking</h3>
+      <p>Connecting front-end and back-end seamlessly — I see the whole picture, always.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#EAF3DE">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </div>
+      <h3>Problem solving</h3>
+      <p>CS fundamentals — algorithms, data structures, and logical thinking at my core.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="game">
+  <p class="section-label">My project</p>
+  <h2 class="section-title">Game I built</h2>
+  <div class="game-section">
+    <div>
+      <span class="game-tag">Live project</span>
+      <h3 class="game-title">My original game</h3>
+      <p class="game-desc">A game I designed and built from scratch — because why just learn to code when you can create whole worlds? Click below to play it live.</p>
+      <a href="https://sandwichs8907-lang.github.io/game/" class="btn-game" target="_blank">Play the game</a>
+    </div>
+    <div class="game-visual">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M12 12h.01"/><path d="M7 9v6"/><path d="M17 9l-3 3 3 3"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <p class="section-label">Reach out</p>
+  <h2 class="section-title">Let's connect</h2>
+  <div class="contact-row">
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div class="contact-info">
+        <p>Email</p>
+        <a href="mailto:sandwichs8907@gmail.com">sandwichs8907@gmail.com</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon" style="background:var(--purple-light)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div class="contact-info">
+        <p>LinkedIn</p>
+        <a href="https://linkedin.com/in/sania-munir-hussain" target="_blank">Find me on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  Sania Munir Hussain &nbsp;·&nbsp; CS Student & Full Stack Developer &nbsp;·&nbsp; 2025
+</footer>
+
+</body>
+</html>
